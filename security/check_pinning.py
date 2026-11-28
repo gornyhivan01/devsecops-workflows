@@ -83,9 +83,7 @@ def _check_workflow_images(path: Path, errors: list[str]) -> None:
                 if "$" in image:
                     continue
                 if not DIGEST.search(image):
-                    errors.append(
-                        f"{path}:{number}: image is not pinned to digest: {image}"
-                    )
+                    errors.append(f"{path}:{number}: image is not pinned to digest: {image}")
 
 
 def main() -> int:

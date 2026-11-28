@@ -73,6 +73,14 @@ waivers:
     expires_at: 2027-02-28
 ```
 
+## Pinning и обновления
+
+- actions закреплены по полному commit SHA;
+- Docker-образы (в вызывающих репозиториях) — по `@sha256` digest;
+- `.github/dependabot.yml` обновляет actions еженедельно;
+- `.github/workflows/pinning.yml` запускает `security/check_pinning.py` и
+  блокирует возврат тегов.
+
 ## Ограничения
 
 - workflow рассчитан на Python-сервис с `uv.lock` и Dockerfile;
