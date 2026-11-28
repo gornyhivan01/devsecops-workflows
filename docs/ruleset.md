@@ -17,14 +17,17 @@
 `approvals=0` — осознанное исключение на период сдачи: автор изменений один,
 GitHub не позволяет одобрить собственный PR, второй ревьювер недоступен
 постоянно. Риск: изменение в reusable workflow может ослабить gate у
-потребителей. Компенсация: PR-only, `Pinning`, CODEOWNERS (review запрашивается,
-но не обязателен), линейная история, запрет force-push, Dependabot и pinning по
+потребителей. Компенсация: PR-only, `Pinning`, CODEOWNERS только с
+`@gornyhivan01`, линейная история, запрет force-push, Dependabot и pinning по
 SHA.
 
 Важно: `Require review from Code Owners` — отдельное требование. Если включить
 его при `approvals=0`, GitHub всё равно может потребовать approval от code owner.
-Поэтому до сдачи этот пункт выключен; CODEOWNERS только автоматически
-запрашивает review.
+Поэтому до сдачи этот пункт выключен.
+
+Сейчас CODEOWNERS содержит только `@gornyhivan01`: GitHub отклоняет
+`@reSSSno`, пока у него нет Write. После выдачи Write и принятия приглашения
+добавь его обратно во все строки CODEOWNERS.
 
 Владелец исключения: `@gornyhivan01`. Пересмотр: перед production-использованием
 или при появлении доступного ревьювера.
@@ -49,8 +52,9 @@ SHA.
 
 ## Как включить
 
-1. Добавить `@reSSSno` в **Settings → Collaborators and teams** с ролью
-   **Write**: Code Owners должны иметь доступ для review.
+1. Для production добавить `@reSSSno` в
+   **Settings → Collaborators and teams** с ролью **Write** и вернуть его в
+   `.github/CODEOWNERS`. Сейчас CODEOWNERS содержит только `@gornyhivan01`.
 2. Открыть **Settings → Rules → Rulesets → New branch ruleset**.
 3. Target: `main`.
 4. Включить:
