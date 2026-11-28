@@ -81,6 +81,16 @@ waivers:
 - `.github/workflows/pinning.yml` запускает `security/check_pinning.py` и
   блокирует возврат тегов.
 
+## Governance
+
+- [CODEOWNERS](.github/CODEOWNERS) — обязательные владельцы workflow и security-кода;
+- [SECURITY.md](SECURITY.md) — как сообщить об уязвимости;
+- [docs/ruleset.md](docs/ruleset.md) — правила `main`, review и теги.
+
+На период сдачи `Required approvals=0`; перед production включается
+`approvals=1` и обязательный Code Owners review. Это зафиксировано в
+[docs/ruleset.md](docs/ruleset.md).
+
 ## Ограничения
 
 - workflow рассчитан на Python-сервис с `uv.lock` и Dockerfile;

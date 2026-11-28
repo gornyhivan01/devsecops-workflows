@@ -1,0 +1,9 @@
+# Владельцы кода
+
+# По умолчанию — оба maintainer.
+*                    @gornyhivan01 @reSSSno
+
+# Workflow и security-код — обязательные code owners.
+/.github/workflows/  @gornyhivan01 @reSSSno
+/security/           @gornyhivan01 @reSSSno
+/SECURITY.md         @gornyhivan01 @reSSSno
