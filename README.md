@@ -83,7 +83,8 @@ waivers:
 
 ## Governance
 
-- [CODEOWNERS](.github/CODEOWNERS) — обязательные владельцы workflow и security-кода;
+- [CODEOWNERS](.github/CODEOWNERS) — владельцы workflow и security-кода;
+  сейчас только `@gornyhivan01`, `@reSSSno` — после выдачи Write;
 - [SECURITY.md](SECURITY.md) — как сообщить об уязвимости;
 - [docs/ruleset.md](docs/ruleset.md) — правила `main`, review и теги.
 
