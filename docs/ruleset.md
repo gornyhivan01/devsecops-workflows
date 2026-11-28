@@ -8,7 +8,7 @@
 |---|---|
 | Изменения только через PR | да |
 | Required approvals | **0** |
-| Require review from Code Owners | включено, но review не блокирует merge |
+| Require review from Code Owners | **выключено** (иначе review может блокировать merge) |
 | Required status check | `Pinning` |
 | Linear history | да |
 | Force-push / delete branch | запрещены |
@@ -17,8 +17,14 @@
 `approvals=0` — осознанное исключение на период сдачи: автор изменений один,
 GitHub не позволяет одобрить собственный PR, второй ревьювер недоступен
 постоянно. Риск: изменение в reusable workflow может ослабить gate у
-потребителей. Компенсация: PR-only, `Pinning`, Code Owners, линейная история,
-запрет force-push, Dependabot и pinning по SHA.
+потребителей. Компенсация: PR-only, `Pinning`, CODEOWNERS (review запрашивается,
+но не обязателен), линейная история, запрет force-push, Dependabot и pinning по
+SHA.
+
+Важно: `Require review from Code Owners` — отдельное требование. Если включить
+его при `approvals=0`, GitHub всё равно может потребовать approval от code owner.
+Поэтому до сдачи этот пункт выключен; CODEOWNERS только автоматически
+запрашивает review.
 
 Владелец исключения: `@gornyhivan01`. Пересмотр: перед production-использованием
 или при появлении доступного ревьювера.
@@ -50,7 +56,7 @@ GitHub не позволяет одобрить собственный PR, вт�
 4. Включить:
    - Require a pull request before merging;
    - Required approvals: `0` сейчас, `1` перед production;
-   - Require review from Code Owners;
+   - Require review from Code Owners: **выключено** сейчас, включить перед production;
    - Require status checks to pass: `Pinning`;
    - Require linear history;
    - Block force pushes;

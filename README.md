@@ -87,9 +87,9 @@ waivers:
 - [SECURITY.md](SECURITY.md) — как сообщить об уязвимости;
 - [docs/ruleset.md](docs/ruleset.md) — правила `main`, review и теги.
 
-На период сдачи `Required approvals=0`; перед production включается
-`approvals=1` и обязательный Code Owners review. Это зафиксировано в
-[docs/ruleset.md](docs/ruleset.md).
+На период сдачи `Required approvals=0`; Code Owners review запрашивается, но
+не блокирует merge. Перед production включается `approvals=1` и обязательный
+Code Owners review. Это зафиксировано в [docs/ruleset.md](docs/ruleset.md).
 
 ## Ограничения
 
