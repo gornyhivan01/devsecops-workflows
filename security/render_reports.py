@@ -250,11 +250,11 @@ def _find_root(source: Path) -> Path:
         return source
     if source.suffix.lower() != ".zip":
         raise SystemExit(f"Ожидается каталог или zip: {source}")
-    temp = tempfile.TemporaryDirectory(prefix="security-reports-")
+    temp_dir = tempfile.mkdtemp(prefix="security-reports-")
     with zipfile.ZipFile(source) as archive:
-        archive.extractall(temp.name)
+        archive.extractall(temp_dir)
     # Возвращаем каталог, где лежит хотя бы один известный отчёт.
-    for candidate in [Path(temp.name), *Path(temp.name).rglob("*")]:
+    for candidate in [Path(temp_dir), *Path(temp_dir).rglob("*")]:
         if candidate.is_dir() and any(
             (candidate / name).exists()
             for name in (
@@ -267,7 +267,7 @@ def _find_root(source: Path) -> Path:
             )
         ):
             return candidate
-    return Path(temp.name)
+    return Path(temp_dir)
 
 
 def _collect(root: Path) -> list[Finding]:
