@@ -10,7 +10,7 @@
 | Required approvals | **0** |
 | Require review from Code Owners | **выключено** (иначе review может блокировать merge) |
 | Required status check | `Pinning` |
-| Linear history | да |
+| Linear history | **нет** (merge-коммиты разрешены) |
 | Force-push / delete branch | запрещены |
 | Bypass actors | нет |
 
@@ -18,8 +18,8 @@
 GitHub не позволяет одобрить собственный PR, второй ревьювер недоступен
 постоянно. Риск: изменение в reusable workflow может ослабить gate у
 потребителей. Компенсация: PR-only, `Pinning`, CODEOWNERS только с
-`@gornyhivan01`, линейная история, запрет force-push, Dependabot и pinning по
-SHA.
+`@gornyhivan01`, запрет force-push, Dependabot и pinning по SHA. Merge-коммиты
+разрешены: они сохраняют SHA релизного коммита, на который указывает тег `v*`.
 
 Важно: `Require review from Code Owners` — отдельное требование. Если включить
 его при `approvals=0`, GitHub всё равно может потребовать approval от code owner.
@@ -43,7 +43,7 @@ SHA.
 | Dismiss stale approvals | да |
 | Require conversation resolution | да |
 | Required status checks | `Pinning`, плюс проверки вызывающего сервиса |
-| Linear history | да |
+| Linear history | **нет** (merge-коммиты разрешены) |
 | Force-push / delete branch | запрещены |
 | Bypass actors | нет |
 
@@ -62,16 +62,27 @@ SHA.
    - Required approvals: `0` сейчас, `1` перед production;
    - Require review from Code Owners: **выключено** сейчас, включить перед production;
    - Require status checks to pass: `Pinning`;
-   - Require linear history;
    - Block force pushes;
    - Restrict deletions.
-5. Сохранить ruleset и проверить на тестовом PR.
+5. **Не включать** `Require linear history`: политика допускает
+   merge-коммиты. Если правило уже включено, выключить его в
+   **Rulesets → `main` → Edit**.
+6. Сохранить ruleset и проверить на тестовом PR.
 
 ## Теги
 
 - Теги `v*` создаются только maintainers.
 - Релизный тег ставится на commit из `main`.
 - Потребители закрепляют `uses:` и `workflow-ref` по commit SHA, а не по тегу.
+
+## История изменений
+
+- **2026-12-05.** Разрешены merge-коммиты, правило `Require linear history`
+  убрано из политики. Причина: тег `v1.0.1` указывает на коммит релизной
+  ветки `1139bbf`, который после merge входит в `main`; squash переписывает
+  SHA и усложняет сверку тега, `uses:` и `workflow-ref`. Владелец:
+  `@gornyhivan01`. Пересмотр: при изменении стратегии merge. Отключение
+  правила в GitHub — ручной шаг в **Rulesets → `main` → Edit**.
 
 ## Исключения
 
