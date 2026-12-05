@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   security:
-    uses: gornyhivan01/devsecops-workflows/.github/workflows/reusable-security.yml@v1.0.0
+    uses: gornyhivan01/devsecops-workflows/.github/workflows/reusable-security.yml@v1.0.1
     with:
       python-version: "3.12"
       app-path: app
@@ -28,14 +28,15 @@ jobs:
       waivers-file: security-waivers.yaml
 ```
 
-Для production закрепите `uses` и `workflow-ref` по commit SHA, а не по тегу.
+Для production закрепите `uses` и `workflow-ref` по одному и тому же commit SHA,
+а не по тегу: иначе workflow и `release_gate.py` окажутся разных версий.
 
 ## Входы
 
 | Input | По умолчанию | Назначение |
 |---|---|---|
 | `workflow-repository` | `gornyhivan01/devsecops-workflows` | репозиторий с gate и конфигом |
-| `workflow-ref` | `v1.0.0` | ref этого репозитория |
+| `workflow-ref` | `v1.0.1` | ref этого репозитория |
 | `python-version` | `3.12` | версия Python |
 | `app-path` | `app` | путь к пакету приложения |
 | `dockerfile` | `Dockerfile` | путь к Dockerfile |
@@ -77,7 +78,8 @@ waivers:
 
 - actions закреплены по полному commit SHA;
 - Docker-образы (в вызывающих репозиториях) — по `@sha256` digest;
-- `.github/dependabot.yml` обновляет actions еженедельно;
+- `.github/dependabot.yml` обновляет actions раз в месяц одним сгруппированным
+  PR;
 - `.github/workflows/pinning.yml` запускает `security/check_pinning.py` и
   блокирует возврат тегов.
 
@@ -110,4 +112,9 @@ uv run --no-project --with pyyaml \
 
 ## Версии
 
-- `v1.0.0` — первый перенос из `devsecops-baseline`.
+- `v1.0.1` — внутренние actions закреплены по commit SHA, Gitleaks — по digest,
+  добавлен `render_reports.py`, `workflow-ref` по умолчанию — `v1.0.1`.
+- `v1.0.0` — первый перенос из `devsecops-baseline`; внутренние actions
+  использовали mutable-теги, поэтому версия не рекомендуется для production.
+
+История изменений — [CHANGELOG.md](CHANGELOG.md).
