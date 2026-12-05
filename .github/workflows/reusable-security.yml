@@ -10,7 +10,7 @@ on:
       workflow-ref:
         description: "Ref of the workflow repository (pin by SHA/tag)"
         type: string
-        default: "v1.0.0"
+        default: "v1.0.1"
       python-version:
         description: "Python version"
         type: string
